@@ -14,7 +14,6 @@
 ![Tests](https://img.shields.io/badge/Tests-73%20Passed-brightgreen)
 ![Status](https://img.shields.io/badge/Project-Completed-success)
 ![Python CI](https://github.com/satya66123/Scientific-Calculator/actions/workflows/python-tests.yml/badge.svg)
-
 ---
 
 # 📌 Project Overview
