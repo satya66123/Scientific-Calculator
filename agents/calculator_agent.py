@@ -26,6 +26,8 @@ from utils.finance import FinanceCalculator
 from utils.converter import UnitConverter
 from utils.number_theory import NumberTheory
 from utils.advanced_math import AdvancedMath
+from utils.dashboard import Dashboard
+from utils.settings import Settings
 
 # noinspection PyGlobalUndefined
 def scientific_ui():
@@ -241,6 +243,7 @@ class CalculatorAgent:
     def __init__(self):
 
         HistoryManager.initialize()
+        Settings.initialize()
 
         defaults = {
 
@@ -288,7 +291,13 @@ class CalculatorAgent:
             tab7,
             tab8,
             tab9,
-            tab10
+            tab10,
+            tab11,
+            tab12,
+            tab13,
+            tab14,
+            tab15
+
         ) = st.tabs(
 
             [
@@ -311,7 +320,17 @@ class CalculatorAgent:
 
                 "🔢 Number Theory",
 
-                "🧠 Advanced Math"
+                "🧠 Advanced Math",
+
+                "📊 Dashboard",
+
+                "⚙ Settings",
+
+                "ℹ About",
+
+                "❓ Help",
+
+                "📚 Formula Library"
 
 
             ]
@@ -356,6 +375,21 @@ class CalculatorAgent:
 
         with tab10:
             self.advanced_math_ui()
+
+        with tab11:
+            self.dashboard_ui()
+
+        with tab12:
+            self.settings_ui()
+
+        with tab13:
+            self.about_ui()
+
+        with tab14:
+            self.help_ui()
+
+        with tab15:
+            self.formula_ui()
 
         st.divider()
 
@@ -447,6 +481,346 @@ diff(x**3,x)
 """)
 
     # -----------------------------------------------------
+
+    @staticmethod
+    def dashboard_ui():
+
+        history = HistoryManager.get_all()
+
+        Dashboard.summary(history)
+
+        st.divider()
+
+        st.subheader("📋 Recent Calculations")
+
+        if not history:
+            st.info("History Empty")
+
+            return
+
+        for item in reversed(history[-10:]):
+            st.info(
+
+                f"""
+    Expression
+
+    {item['expression']}
+
+    Result
+
+    {item['result']}
+
+    Time
+
+    {item['timestamp']}
+    """
+
+            )
+
+        st.divider()
+
+        stats = Dashboard.operation_statistics(history)
+
+        st.subheader("📈 Usage Statistics")
+
+        for key, value in stats.items():
+            st.metric(
+
+                key,
+
+                value
+
+            )
+
+    # -----------------------------------------------------
+    @staticmethod
+    def about_ui():
+
+        st.subheader("ℹ About Scientific Calculator")
+
+        st.markdown("""
+
+    # 🧮 Scientific Calculator
+
+    Professional Mathematical Toolkit built using
+
+    - Python
+    - Streamlit
+    - SymPy
+    - NumPy
+    - Matplotlib
+
+    ### Modules
+
+    ✔ Basic Calculator
+
+    ✔ Scientific Calculator
+
+    ✔ Algebra
+
+    ✔ Matrix
+
+    ✔ Statistics
+
+    ✔ Graph Plotter
+
+    ✔ Finance Calculator
+
+    ✔ Unit Converter
+
+    ✔ Number Theory
+
+    ✔ Advanced Mathematics
+
+    ✔ Dashboard
+
+    ✔ History
+
+    ✔ Export
+
+    """)
+
+        st.info("Version : 4.0")
+
+        st.success("Developed using Python + Streamlit")
+
+    # -----------------------------------------------------
+
+    @staticmethod
+    def formula_ui():
+
+        st.subheader("📚 Formula Library")
+
+        formulas = {
+
+            "Simple Interest":
+
+                "SI=(P×R×T)/100",
+
+            "Compound Interest":
+
+                "CI=P(1+R/100)^T−P",
+
+            "EMI":
+
+                "EMI=P×R×(1+R)^N / ((1+R)^N−1)",
+
+            "Quadratic":
+
+                "(-b±√(b²−4ac))/2a",
+
+            "Distance":
+
+                "√((x₂-x₁)²+(y₂-y₁)²)",
+
+            "Area Circle":
+
+                "πr²",
+
+            "Circumference":
+
+                "2πr",
+
+            "Mean":
+
+                "Σx/n",
+
+            "Variance":
+
+                "Σ(x-μ)²/n",
+
+            "Standard Deviation":
+
+                "√Variance",
+
+            "Speed":
+
+                "Distance / Time",
+
+            "Density":
+
+                "Mass / Volume",
+
+            "Pressure":
+
+                "Force / Area",
+
+            "Power":
+
+                "Work / Time"
+
+        }
+
+        choice = st.selectbox(
+
+            "Formula",
+
+            list(formulas.keys())
+
+        )
+
+        st.code(formulas[choice])
+
+        st.download_button(
+
+            "Download Formula",
+
+            formulas[choice],
+
+            "formula.txt",
+
+            "text/plain"
+
+        )
+
+    # -----------------------------------------------------
+
+    @staticmethod
+    def help_ui():
+
+        st.subheader("❓ Help")
+
+        st.markdown("""
+
+    ## Basic Calculator
+
+    Example
+
+    25+30
+
+    sqrt(144)
+
+    sin(pi/2)
+
+    2**10
+
+    ---
+
+    ## Matrix
+
+    Example
+
+    1 2
+
+    3 4
+
+    ---
+
+    ## Statistics
+
+    10,20,30,40
+
+    ---
+
+    ## Finance
+
+    Principal = 100000
+
+    Rate = 10
+
+    Time = 5
+
+    ---
+
+    ## Converter
+
+    Choose conversion
+
+    Enter value
+
+    Press Convert
+
+    ---
+
+    ## Graph
+
+    Example
+
+    x**2
+
+    sin(x)
+
+    cos(x)
+
+    exp(x)
+
+    """)
+
+    # -----------------------------------------------------
+
+    @staticmethod
+    def settings_ui():
+
+        st.subheader("⚙ Settings")
+
+        st.session_state.theme = st.selectbox(
+
+            "Theme",
+
+            [
+
+                "Light",
+
+                "Dark"
+
+            ],
+
+            index=0 if Settings.theme() == "Light" else 1
+
+        )
+
+        st.session_state.precision = st.slider(
+
+            "Decimal Precision",
+
+            0,
+
+            10,
+
+            Settings.precision()
+
+        )
+
+        st.session_state.angle_mode = st.selectbox(
+
+            "Angle Mode",
+
+            [
+
+                "Degrees",
+
+                "Radians"
+
+            ],
+
+            index=0 if Settings.angle_mode() == "Degrees" else 1
+
+        )
+
+        st.session_state.history_limit = st.number_input(
+
+            "Maximum History",
+
+            10,
+
+            1000,
+
+            Settings.history_limit()
+
+        )
+
+        st.session_state.show_examples = st.checkbox(
+
+            "Show Examples",
+
+            value=Settings.show_examples()
+
+        )
+
+        st.success("Settings Updated")
+
+    # -----------------------------------------------------
+
     @staticmethod
     def advanced_math_ui():
 
