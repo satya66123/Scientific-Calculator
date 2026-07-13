@@ -13,6 +13,7 @@
 ![Version](https://img.shields.io/badge/Version-v1.0.0-success)
 ![Tests](https://img.shields.io/badge/Tests-73%20Passed-brightgreen)
 ![Status](https://img.shields.io/badge/Project-Completed-success)
+![Python CI](https://github.com/satya66123/Scientific-Calculator/actions/workflows/python-tests.yml/badge.svg)
 
 ---
 
@@ -165,6 +166,89 @@ Utilities
    │
 Mathematical Modules
 ```
+
+---
+
+# 📸 Application Screenshots
+
+## 🧮 Basic Calculator
+
+![Basic Calculator](screenshots/basic.png)
+
+---
+
+## 🔬 Scientific Calculator
+
+![Scientific Calculator](screenshots/scientific.png)
+
+---
+
+## ➗ Algebra
+
+![Algebra](screenshots/algebra.png)
+
+---
+
+## 🧮 Matrix Calculator
+
+![Matrix](screenshots/matrix.png)
+
+---
+
+## 📊 Statistics
+
+![Statistics](screenshots/statistics.png)
+
+---
+
+## 📈 Graph Plotter
+
+![Graph Plotter](screenshots/graph.png)
+
+---
+
+## 💰 Finance Calculator
+
+![Finance Calculator](screenshots/financial.png)
+
+---
+
+## 🔢 Number Theory
+
+![Number Theory](screenshots/numbertheory.png)
+
+---
+
+## 🧠 Advanced Mathematics
+
+![Advanced Mathematics](screenshots/advancedmaths.png)
+
+---
+
+## 🔄 Unit Converter
+
+![Unit Converter](screenshots/unitconverter.png)
+
+---
+
+## 📜 History Manager
+
+![History](screenshots/history.png)
+
+---
+
+## 📊 Dashboard
+
+![Dashboard](screenshots/dashboard.png)
+
+---
+
+## ⚙️ Settings
+
+![Settings](screenshots/settings.png)
+
+
+
 
 ---
 
