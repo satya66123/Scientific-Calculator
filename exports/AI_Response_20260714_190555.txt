@@ -1,0 +1,19 @@
+AI Scientific Calculator
+
+Provider : Ollama
+
+Model : qwen2.5:1.5b
+
+Generated : 2026-07-14 19:05:55
+
+----------------------------------------
+
+Question
+
+what is square of 25
+
+----------------------------------------
+
+Answer
+
+The square of 25 is 625.
