@@ -2,191 +2,123 @@
 
 ![Python](https://img.shields.io/badge/Python-3.11-blue?logo=python)
 ![Streamlit](https://img.shields.io/badge/Streamlit-Latest-red?logo=streamlit)
-![Version](https://img.shields.io/badge/Version-v1.0.0-success)
+![Version](https://img.shields.io/badge/Latest-v2.0.0-success)
 ![Tests](https://img.shields.io/badge/Tests-73%20Passed-brightgreen)
 ![Status](https://img.shields.io/badge/Project-Completed-success)
 
----
+------------------------------------------------------------------------
 
 # 📌 Overview
 
-This document records all major changes, improvements, new features, testing milestones, and documentation updates made during the development of the **Scientific Calculator** project.
+This document records the major releases, enhancements, bug fixes,
+documentation updates, and architectural improvements for the Scientific
+Calculator project.
 
----
+## 🚀 Version History
 
-# 🚀 Version History
+-   **v1.0.0** --- Initial Stable Release
+-   **v1.1.0** --- Modern Scientific Calculator
+-   **v2.0.0** --- AI Scientific Calculator
 
-## Version 1.0.0
+------------------------------------------------------------------------
 
-**Release Date:** July 2026
+# 🧮 Version 1.1.0
 
-**Status:** Stable Release
+## Added
 
----
+-   Modern UI (`app_modern.py`)
+-   Theme Switcher
+-   Professional Header & Footer
+-   Dashboard
+-   Settings
+-   Enhanced Sidebar
+-   TXT/PDF/DOCX/Markdown Export
+-   Improved History Manager
 
-# ✨ Added
+## Bug Fixes
 
-### Core Features
+-   Theme rendering
+-   Footer alignment
+-   Sidebar responsiveness
+-   Session handling
+-   Export improvements
 
-- Basic Calculator
-- Scientific Calculator
-- Expression Evaluation
-- SymPy Integration
+## Performance
 
-### Mathematical Modules
+-   Cleaner modular architecture
+-   Better code reuse
+-   Faster rendering
 
-- Algebra Module
-- Matrix Operations
-- Statistics Module
-- Graph Plotter
-- Finance Calculator
-- Unit Converter
-- Number Theory
-- Advanced Mathematics
+------------------------------------------------------------------------
 
-### Utility Modules
+# 🤖 Version 2.0.0
 
-- History Manager
-- Export Manager
-- Dashboard
-- Settings
-- Formula Library
-- Help
-- About
+## Added
 
-### User Interface
+-   AI Scientific Calculator (`app_ai.py`)
+-   AI Calculator Agent
+-   Multi AI Provider Architecture
+-   Provider Factory
+-   Ollama Integration
+-   OpenAI Integration
+-   Anthropic Integration
+-   Natural Language Mathematics
+-   Prompt Engineering
+-   History Manager
+-   Export Manager
+-   TXT/PDF/DOCX/Markdown Export
 
-- Modern Streamlit Interface
-- Responsive Layout
-- Download Support
-- Sidebar Navigation
-- Interactive Tabs
+### Supported Ollama Models
 
----
+-   qwen2.5:1.5b
+-   gemma2:2b
+-   phi3:latest
+-   gemma3:4b
+-   mistral:latest
+-   llama3:8b
+-   llama3.1:8b
+-   qwen3:8b
+
+## Bug Fixes
+
+-   Improved provider abstraction
+-   Better response handling
+-   Better session state
+-   Better export workflow
+
+## Performance
+
+-   Optimized AI response pipeline
+-   Cleaner Provider Factory
+-   Better prompt construction
+
+------------------------------------------------------------------------
 
 # 🧪 Testing
 
-Completed:
+  Test Category   Status
+  --------------- --------
+  Total Tests     ✅ 73
+  Passed          ✅ 73
+  Failed          ✅ 0
+  Errors          ✅ 0
 
-- 73 Unit Tests
-- Test Runner
-- Module Validation
-- Error Handling Tests
-
-**Results**
-
-| Test Category | Status |
-|--------------|--------|
-| Total Tests | ✅ 73 |
-| Passed | ✅ 73 |
-| Failed | ✅ 0 |
-| Errors | ✅ 0 |
-
----
-
-# 📚 Documentation
-
-Completed:
-
-- README
-- Introduction
-- Architecture
-- System Design
-- Designer
-- Documentation
-- Project Notes
-- Planner
-- Steps
-- Interview Guide
-- Resume Bullets
-- Contributing Guide
-- Problems & Solutions
-
----
-
-# 🐞 Bug Fixes
-
-- Improved error handling
-- Optimized graph plotting
-- Enhanced matrix validation
-- Fixed session state handling
-- Improved export functionality
-- Refactored reusable components
-
----
-
-# ⚡ Performance Improvements
-
-- Optimized module loading
-- Reduced duplicate code
-- Improved response time
-- Enhanced code readability
-- Better project organization
-
----
-
-# 🎯 Release Summary
-
-Scientific Calculator **v1.0.0** is the first stable release featuring a complete modular architecture, comprehensive mathematical modules, professional documentation, and a fully tested codebase.
-
----
-
-# 📚 Related Documents
-
-- README.md
-- DOCUMENTATION.md
-- PROJECT_NOTES.md
-- CONTRIBUTING.md
-
----
+------------------------------------------------------------------------
 
 # 📊 Project Status
 
-| Item | Status |
-|------|--------|
-| Project | Scientific Calculator |
-| Version | v1.0.0 |
-| Current Phase | Phase 7 – GitHub |
-| Overall Status | ✅ Completed |
-| Unit Tests | ✅ 73 Passed |
-| Documentation | ✅ Completed |
-| GitHub Ready | ✅ Yes |
+  Version   Status
+  --------- -------------
+  v1.0.0    ✅ Released
+  v1.1.0    ✅ Released
+  v2.0.0    ✅ Released
 
----
-
-# 🚀 Future Updates
-
-Although **Scientific Calculator v1.0.0** is considered feature-complete, future versions may include:
-
-- Performance improvements
-- UI enhancements
-- Bug fixes
-- Library updates
-- Community-requested features
-- Long-term maintenance
-
-No major functionality is currently planned for **v1.x**.
-
----
-
-# ✅ Project Completion
-
-The **Scientific Calculator** project has been successfully completed through **Phase 7**.
-
-- ✅ All planned features implemented.
-- ✅ Professional documentation completed.
-- ✅ 73 unit tests passed successfully.
-- ✅ GitHub repository prepared.
-- ✅ Version **v1.0.0** is ready for release.
-
----
+------------------------------------------------------------------------
 
 # 📄 License
 
-This project is licensed under the **MIT License**.
+MIT License
 
-See the root **LICENSE** file for complete details.
+------------------------------------------------------------------------
 
----
-
-⭐ If you found this project helpful, consider giving it a ⭐ on GitHub.
+⭐ If you found this project useful, consider giving it a ⭐ on GitHub.
