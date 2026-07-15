@@ -1,10 +1,12 @@
 import streamlit as st
 
 from agents.ai_calculator_agent import AICalculatorAgent
+from agents.graph_agent import GraphAgent
 from agents.history_agent import HistoryAgent
 from agents.export_agent import ExportAgent
 from utils.theme import THEMES, apply_theme
 from datetime import datetime
+import re
 
 import os
 
@@ -130,6 +132,11 @@ if "response" not in st.session_state:
 
 if "generated" not in st.session_state:
     st.session_state.generated = False
+
+if "graph_file" not in st.session_state:
+    st.session_state.graph_file = None
+
+graph_agent = GraphAgent()
 
 # --------------------------------------------------
 # Sidebar
@@ -347,6 +354,94 @@ if st.session_state.generated:
 
     st.write(st.session_state.response)
 
+    graph_keywords = [
+
+        "plot",
+
+        "graph",
+
+        "draw"
+
+    ]
+
+    is_graph = any(
+
+        word in prompt.lower()
+
+        for word in graph_keywords
+
+    )
+
+    if is_graph:
+
+        text = prompt.lower()
+
+        text = text.replace("^", "**")
+
+        text = text.replace("²", "**2")
+
+        text = text.replace("³", "**3")
+
+        text = re.sub(r"^(plot|graph|draw)\s+", "", text)
+
+        start = -10
+        end = 10
+
+        match = re.search(
+
+            r"in\s+the\s+interval\s*\(\s*(-?\d+\.?\d*)\s*,\s*(-?\d+\.?\d*)\s*\)",
+
+            text
+
+        )
+
+        if match:
+            start = float(match.group(1))
+
+            end = float(match.group(2))
+
+            text = re.sub(
+
+                r"in\s+the\s+interval\s*\(.*?\)",
+
+                "",
+
+                text
+
+            )
+
+        expression = text.strip()
+
+        st.write(expression)
+
+        st.write(start)
+
+        st.write(end)
+
+        figure, graph_file = graph_agent.plot(
+
+            expression,
+
+            start,
+
+            end
+
+        )
+
+        st.pyplot(
+
+            figure,
+
+            use_container_width=True
+
+        )
+
+        st.session_state.graph_file = graph_file
+
+
+
+
+
 # --------------------------------------------------
 # Export
 # --------------------------------------------------
@@ -363,13 +458,13 @@ if st.session_state.generated:
 
         [
 
-            "TXT",
-
             "PDF",
 
             "DOCX",
 
-            "Markdown"
+            "Markdown",
+
+            "TXT"
 
         ]
 
@@ -383,7 +478,9 @@ if st.session_state.generated:
 
         st.session_state.provider,
 
-        st.session_state.model
+        st.session_state.model,
+
+        st.session_state.graph_file
 
     )
 
@@ -429,9 +526,17 @@ if st.session_state.generated:
 
 
 if clear:
-        st.session_state.response = ""
 
-        st.rerun()
+    st.session_state.response = ""
+
+    st.session_state.question = ""
+
+    st.session_state.generated = False
+
+    st.session_state.graph_file = None
+
+    st.rerun()
+
 
 st.divider()
 
