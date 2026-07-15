@@ -1,0 +1,41 @@
+AI Scientific Calculator
+
+Provider : Ollama
+
+Model : qwen2.5:1.5b
+
+Generated : 2026-07-15 12:16:39
+
+----------------------------------------
+
+Question
+
+plot x^2 in the interval (-10.,10)
+
+----------------------------------------
+
+Answer
+
+To plot \(x^2\) over the interval \((-10, 10)\), we need to visualize the function graphically. Here’s how it looks:
+
+- As \(x\) values increase or decrease from zero towards positive infinity, \(x^2\) increases slowly and symmetrically around the y-axis.
+- Between \(y = -10\) and \(y = 10\), you’ll see a parabolic curve that opens upwards.
+
+Here is what it looks like in detail:
+
+```plaintext
+|---------------------------------------------------------|
+|                                 (0, 0)                    |
+|                                 |                           |
+|                                 |                           |
+|                                 |                           |
+|                                 |                           |
+|                                 |                           |
+|                                 |                           |
+|                                 |_________________________|
+|                                 (-10, -10), (10, 10)       |
+```
+
+Plotting it out more precisely would involve drawing a parabola starting from the origin (0,0), moving upwards and to the right until x = ±10. The plot would show a smooth curve that increases as you move away from zero.
+
+This mathematical representation is simple enough to be understood by anyone familiar with quadratic functions in algebra.
